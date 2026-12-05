@@ -1,0 +1,24 @@
+{
+ "comment": "Synthetic example of a per-project gates file (the real ones stay private). admission.py reads resource_gates and budgets from here.",
+ "resource_gates": {
+  "pc_gpu": {
+   "open": true,
+   "conditions": ["check load first", "never pre-empt other projects", "never during interactive use"],
+   "aliases": ["PC/GPU", "PC GPU", "GPU gate"]
+  },
+  "comsol": {"open": false, "aliases": ["COMSOL"]},
+  "raw_data_archive": {
+   "open": true,
+   "mode": "read-only",
+   "path": "data/raw/",
+   "excluded": ["every sealed dataset in the seal list"],
+   "aliases": ["raw archive"]
+  }
+ },
+ "budgets": {
+  "l0_input_tokens_max": 500000,
+  "infra_share_of_runs_per_day_max": 0.2,
+  "infra_reversions_max_without_user": 3,
+  "review_rounds_max": 2
+ }
+}

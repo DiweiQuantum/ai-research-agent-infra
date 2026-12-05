@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "comment": "Who decides each action kind. Architecture v2 (user decision 2026-12-05 19:24 SGT): the per-project commander decides and acts; the Director, advisors and the user supervise, correct, audit and report. needs_user=true are the only hard gates (the commander prepares a card and waits). report=true: the commander acts on its own but must log the action so supervisors can audit and correct it. audience: who handles a card of this kind when one is opened. Unknown kinds fail closed (needs_user). Edit only with the user's approval.",
+  "kinds": {
+    "lab_experiment":      {"needs_user": true,  "report": true,  "audience": "user",      "reason": "Only the user can run lab work; safety, sample and instrument cost."},
+    "spend":               {"needs_user": true,  "report": true,  "audience": "user",      "reason": "Money leaves the lab; irreversible."},
+    "publish":             {"needs_user": true,  "report": true,  "audience": "user",      "reason": "Submission, preprint, public release or message to others; irreversible and carries the user's name."},
+    "production_change":   {"needs_user": true,  "report": true,  "audience": "user",      "reason": "Hermes runner, scheduled tasks, permissions, keys or internet exposure affect every project."},
+    "delete_data":         {"needs_user": true,  "report": true,  "audience": "user",      "reason": "Deleting or moving raw data is irreversible."},
+    "change_main_line":    {"needs_user": false, "report": true,  "audience": "commander", "reason": "Commander decides (v2); supervisors audit and may correct."},
+    "finalize_conclusion": {"needs_user": false, "report": true,  "audience": "commander", "reason": "Commander may settle an internal conclusion (v2); anything leaving the lab still needs publish."},
+    "park_line":           {"needs_user": false, "report": true,  "audience": "commander", "reason": "Parking or reviving a line is the commander's call; supervisors audit."},
+    "prereg":              {"needs_user": false, "report": false, "audience": "commander", "reason": "Freezing a preregistration commits nothing outside the project."},
+    "compute_run":         {"needs_user": false, "report": false, "audience": "commander", "reason": "Bounded compute on owned machines within budget."},
+    "retry_run":           {"needs_user": false, "report": false, "audience": "commander", "reason": "Next attempt of the same run key."},
+    "run_escalation":      {"needs_user": false, "report": true,  "audience": "commander", "reason": "Repeated delivery failure: the commander fixes or parks it; supervisors audit."},
+    "literature":          {"needs_user": false, "report": false, "audience": "commander", "reason": "Desk research is reversible."},
+    "desk_derivation":     {"needs_user": false, "report": false, "audience": "commander", "reason": "Back-of-envelope or analytic work is reversible."},
+    "independent_review":  {"needs_user": false, "report": false, "audience": "director",  "reason": "Read-only review by a supervisor."},
+    "idea_card":           {"needs_user": false, "report": false, "audience": "commander", "reason": "Exploration notes go to the inbox only."},
+    "internal_draft":      {"needs_user": false, "report": false, "audience": "commander", "reason": "Drafts stay inside the project folder."},
+    "direction_review":    {"needs_user": false, "report": false, "audience": "director",  "reason": "Supervisor's external judgement on a direction-relevant result."},
+    "correction":          {"needs_user": false, "report": true,  "audience": "commander", "reason": "A supervisor's correction: the commander must accept it or rebut it with evidence."}
+  }
+}

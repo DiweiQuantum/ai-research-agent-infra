@@ -1,0 +1,10 @@
+[project]
+name = "ai-research-agent-infra"
+version = "0.1.0"
+description = "Code-enforced control plane for autonomous AI research agents: delivery checks, human gates, admission rules, cost metering"
+requires-python = ">=3.11"
+dependencies = []
+license = { text = "MIT" }
+
+[tool.ai-research-agent-infra]
+# Standard library only. Tests: python -m unittest discover -s infrastructure -t .
